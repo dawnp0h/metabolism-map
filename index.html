@@ -140,6 +140,12 @@ text.tmask, text.tmask tspan { fill:transparent !important; }
 </style><style>
 .node.glc > rect { fill:#c99a06 !important; stroke:#9c7700 !important; }
 .node.glc > text { fill:#fff !important; font-weight:700; }
+.node.fumc > rect { fill:#1e6b3a !important; stroke:#134a27 !important; }
+.node.fumc > text { fill:#fff !important; font-weight:700; }
+.node.masked.fumc > text { fill:transparent !important; }
+.node.masked.fumc > rect { fill:#f1eee6 !important; stroke:#b9b4a8 !important; }
+.node.masked.peek.fumc > rect { fill:#1e6b3a !important; stroke:#134a27 !important; }
+.node.masked.peek.fumc > text { fill:#fff !important; }
 .node.glyc > rect { fill:#1f3f7a !important; stroke:#142a54 !important; }
 .node.glyc > text { fill:#fff !important; font-weight:700; }
 .node.masked.glc > text, .node.masked.glyc > text { fill:transparent !important; }
@@ -557,7 +563,7 @@ text.tmask, text.tmask tspan { fill:transparent !important; }
 <g class="node hub" data-id="akg"><rect x="1306.1" y="1399" width="55.9" height="24" rx="12.0"/><text x="1334" y="1416">α-KG</text></g>
 <g class="node hub" data-id="scoa"><rect x="1233.2" y="1501" width="117.6" height="24" rx="12.0"/><text x="1292" y="1518">Succinyl-CoA</text></g>
 <g class="node " data-id="succ"><rect x="1144.9" y="1543" width="90.2" height="24" rx="12.0"/><text x="1190" y="1560">Succinate</text></g>
-<g class="node " data-id="fum"><rect x="1045" y="1501" width="86.1" height="24" rx="12.0"/><text x="1088" y="1518">Fumarate</text></g>
+<g class="node fumc" data-id="fum"><rect x="1045" y="1501" width="86.1" height="24" rx="12.0"/><text x="1088" y="1518">Fumarate</text></g>
 <g class="node " data-id="mal"><rect x="1012.5" y="1399" width="67.0" height="24" rx="12.0"/><text x="1046" y="1416">Malate</text></g>
 <g class="node hub" data-id="acoa2"><rect x="1478.9" y="1069" width="102.3" height="24" rx="12.0"/><text x="1530" y="1086">Acetyl-CoA</text></g>
 <g class="node " data-id="aacoa"><rect x="1658.5" y="1069" width="142.9" height="24" rx="12.0"/><text x="1730" y="1086">Acetoacetyl-CoA</text></g>
@@ -576,7 +582,7 @@ text.tmask, text.tmask tspan { fill:transparent !important; }
 <g class="node " data-id="asp_u"><rect x="825.3" y="1160" width="89.4" height="24" rx="12.0"/><text x="870" y="1177">Aspartate</text></g>
 <g class="node " data-id="urea"><rect x="773.9" y="1410" width="52.3" height="24" rx="12.0"/><text x="800" y="1427">Urea</text></g>
 <g class="node sm" data-id="kidney"><rect x="882.4" y="1412" width="65.1" height="20" rx="10.0"/><text x="915" y="1427">To kidney</text></g>
-<g class="node sm" data-id="fum_u"><rect x="913.2" y="1272" width="63.5" height="20" rx="10.0"/><text x="945" y="1287">Fumarate</text></g>
+<g class="node sm fumc" data-id="fum_u"><rect x="913.2" y="1272" width="63.5" height="20" rx="10.0"/><text x="945" y="1287">Fumarate</text></g>
 <g class="node hub" data-id="phe"><rect x="310.1" y="1497.8" width="119.8" height="24" rx="12.0"/><text x="370" y="1514.8">Phenylalanine</text></g>
 <g class="node hub" data-id="tyr"><rect x="329.6" y="1584.3" width="80.8" height="24" rx="12.0"/><text x="370" y="1601.3">Tyrosine</text></g>
 <g class="node hub" data-id="dopa"><rect x="332.9" y="1655.3" width="74.1" height="24" rx="12.0"/><text x="370" y="1672.3">L-DOPA</text></g>

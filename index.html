@@ -100,6 +100,8 @@
   .card td:first-child { color:var(--muted); width:46%; }
   .hint { color:var(--muted); font-size:12px; margin:0 24px 0; padding-top:6px; }
   #zoomdock { position:fixed; right:18px; bottom:18px; z-index:60; background:#faf8f3; padding:8px 10px; border-radius:14px; box-shadow:0 4px 16px rgba(0,0,0,.14); border:1px solid #e6e1d6; }
+  .rlnote { margin:4px 0 0; font-size:13px; color:#5b6470; max-width:900px; }
+  .rlchip { display:inline-block; background:#ffe1d8; border:1px solid #e8836b; color:#b03a2e; font-weight:700; border-radius:4px; padding:0 6px; margin-right:4px; }
 </style>
 <style>
 .ptitle.hasx { cursor: help; }
@@ -174,6 +176,7 @@ text.tmask, text.tmask tspan { fill:transparent !important; }
   <div>
     <h1>Integrated Metabolism Map</h1>
     <p>Click a vitamin or disorder to highlight it · hover a panel title for exam patterns</p>
+    <p class="rlnote"><span class="rlchip">★ Rate-limiting enzyme</span> the slowest, committed step of a pathway, so it sets the pathway's speed. Hormones (insulin, glucagon), feedback products and drugs act here (e.g. statins → HMG-CoA reductase), which is why exams ask for it. Hover a ★ for its regulators.</p>
     <p class="keys"><span class="key"><span class="b">#</span> disorder</span><span class="key"><span style="color:#b03a2e">red</span> enzyme / inhibitor</span><span class="key">- - - indirect / transport</span><span class="key">★ rate-limiting</span></p>
   </div>
   <div class="tools">

@@ -106,6 +106,12 @@
   .rlnote { margin:4px 0 0; font-size:13px; color:#5b6470; max-width:900px; }
   .rlchip { display:inline-block; background:#ffe1d8; border:1px solid #e8836b; color:#b03a2e; font-weight:700; border-radius:4px; padding:0 6px; margin-right:4px; }
   .tools .find { position:fixed; top:14px; right:18px; z-index:61; box-shadow:0 4px 16px rgba(0,0,0,.12); }
+  .pmp, .pmm { display:inline-grid; place-items:center; width:1.1em; height:1.1em; border-radius:50%; font-weight:800; line-height:1; font-size:.92em; vertical-align:-0.12em; margin:0 1px; }
+  .pmp { background:#b6ff7a; border:1px solid #2f9e44; color:#14501c; }
+  .pmm { background:#ffd5d0; border:1px solid #c0392b; color:#a5221a; }
+  .pmc-p { fill:#b6ff7a; stroke:#2f9e44; stroke-width:1; } .pmt-p { fill:#14501c; font-weight:800; }
+  .pmc-m { fill:#ffd5d0; stroke:#c0392b; stroke-width:1; } .pmt-m { fill:#a5221a; font-weight:800; }
+  .pmc-p, .pmc-m, .pmt-p, .pmt-m { pointer-events:none; }
 </style>
 <style>
 .ptitle.hasx { cursor: help; }
@@ -1375,5 +1381,37 @@ text.tmask, text.tmask tspan { fill:transparent !important; }
     g.addEventListener('touchstart', e => { show(e.touches[0]); setTimeout(() => tip.style.display = 'none', 2500); }, {passive:true});
   });
 })();
-</script></body>
+</script><script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  function pmSVG(){
+    const svg=document.getElementById('map'); if(!svg) return;
+    svg.querySelectorAll('text').forEach(t=>{
+      if(t.classList.contains('pmt-p')||t.classList.contains('pmt-m')) return;
+      const str=t.textContent; if(!/[⊕⊖]/.test(str)) return;
+      for(let i=0;i<str.length;i++){
+        const c=str[i]; if(c!=='⊕'&&c!=='⊖') continue;
+        let e; try{ e=t.getExtentOfChar(i); }catch(_){ continue; }
+        if(!e||!e.width) continue;
+        const plus=c==='⊕', cx=e.x+e.width/2, cy=e.y+e.height/2+0.4, r=Math.max(e.width,e.height*0.62)/2+0.4;
+        const ci=document.createElementNS(NS,'circle'); ci.setAttribute('cx',cx); ci.setAttribute('cy',cy); ci.setAttribute('r',r); ci.setAttribute('class',plus?'pmc-p':'pmc-m');
+        const tx=document.createElementNS(NS,'text'); tx.setAttribute('x',cx); tx.setAttribute('y',cy); tx.setAttribute('text-anchor','middle'); tx.setAttribute('dominant-baseline','central');
+        tx.setAttribute('font-size',(r*1.75).toFixed(1)); tx.setAttribute('class',plus?'pmt-p':'pmt-m'); tx.textContent=plus?'+':'−';
+        const host=t.parentNode, nxt=t.nextSibling; host.insertBefore(ci,nxt); host.insertBefore(tx,nxt);
+      }
+    });
+  }
+  function pmHTML(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(/[⊕⊖]/.test(n.nodeValue)&&n.parentNode&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)&&!(n.parentNode.closest&&n.parentNode.closest('svg')))?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+    const list=[]; while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(n=>{ const f=document.createDocumentFragment();
+      n.nodeValue.split(/([⊕⊖])/).forEach(part=>{ if(part==='⊕'||part==='⊖'){ const sp=document.createElement('span'); sp.className=part==='⊕'?'pmp':'pmm'; sp.textContent=part==='⊕'?'+':'−'; f.appendChild(sp);} else if(part) f.appendChild(document.createTextNode(part)); });
+      n.parentNode.replaceChild(f,n); });
+  }
+  function run(){ pmSVG(); pmHTML(document.body);
+    new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(nd=>{ if(nd.nodeType===1&&!nd.closest('svg')) pmHTML(nd); else if(nd.nodeType===3&&nd.parentNode&&!nd.parentNode.closest('svg')) pmHTML(nd.parentNode); })); }).observe(document.body,{childList:true,subtree:true}); }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(run);
+})();
+</script>
+</body>
 </html>
